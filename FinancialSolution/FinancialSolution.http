@@ -1,0 +1,93 @@
+@host = http://localhost:5091
+
+### 1. Good invoice -> FINANCE
+POST {{host}}/api/InvoiceFinance/decision
+Content-Type: application/json
+
+{
+  "invoiceId": "INV-001",
+  "supplierId": "SUP-1",
+  "debtorId": "DEB-1",
+  "amount": 100000,
+  "currency": "GBP",
+  "invoiceDate": "2026-12-10",
+  "dueDate": "2027-02-08",
+  "isApproved": true,
+  "debtorRiskGrade": 2,
+  "supplierRiskGrade": 3,
+  "existingDebtorExposure": 20000,
+  "debtorExposureLimit": 150000
+}
+
+### 2. Disputed invoice -> DECLINE
+POST {{host}}/api/InvoiceFinance/decision
+Content-Type: application/json
+
+{
+  "invoiceId": "INV-002",
+  "supplierId": "SUP-1",
+  "debtorId": "DEB-1",
+  "amount": 50000,
+  "currency": "GBP",
+  "invoiceDate": "2026-12-10",
+  "dueDate": "2027-02-08",
+  "isApproved": true,
+  "isDisputed": true,
+  "debtorRiskGrade": 2,
+  "supplierRiskGrade": 2,
+  "existingDebtorExposure": 0,
+  "debtorExposureLimit": 150000
+}
+
+### 3. 180-day tenor -> DECLINE
+POST {{host}}/api/InvoiceFinance/decision
+Content-Type: application/json
+
+{
+  "invoiceId": "INV-003",
+  "supplierId": "SUP-1",
+  "debtorId": "DEB-1",
+  "amount": 50000,
+  "currency": "GBP",
+  "invoiceDate": "2026-12-10",
+  "dueDate": "2027-06-08",
+  "isApproved": true,
+  "debtorRiskGrade": 2,
+  "supplierRiskGrade": 2,
+  "existingDebtorExposure": 0,
+  "debtorExposureLimit": 150000
+}
+
+### 4. Already heavily exposed to debtor -> DECLINE (limit exceeded)
+POST {{host}}/api/InvoiceFinance/decision
+Content-Type: application/json
+
+{
+  "invoiceId": "INV-004",
+  "supplierId": "SUP-1",
+  "debtorId": "DEB-1",
+  "amount": 50000,
+  "currency": "GBP",
+  "invoiceDate": "2026-12-10",
+  "dueDate": "2027-02-08",
+  "isApproved": true,
+  "debtorRiskGrade": 2,
+  "supplierRiskGrade": 2,
+  "existingDebtorExposure": 120000,
+  "debtorExposureLimit": 150000
+}
+
+### 5. Missing risk grades and limit -> 400 validation errors
+POST {{host}}/api/InvoiceFinance/decision
+Content-Type: application/json
+
+{
+  "invoiceId": "INV-005",
+  "supplierId": "SUP-1",
+  "debtorId": "DEB-1",
+  "amount": 50000,
+  "currency": "GBP",
+  "invoiceDate": "2026-12-10",
+  "dueDate": "2027-02-08",
+  "isApproved": true
+}

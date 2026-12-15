@@ -1,0 +1,18 @@
+[
+  {
+    "ContainingType": "FinancialSolution.Controllers.InvoiceFinanceController",
+    "Method": "GetDecision",
+    "RelativePath": "api/InvoiceFinance/decision",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "FinancialSolution.Models.InvoiceApplication",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

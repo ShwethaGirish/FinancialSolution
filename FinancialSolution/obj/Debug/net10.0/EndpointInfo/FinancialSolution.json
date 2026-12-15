@@ -1,0 +1,113 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "FinancialSolution",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/InvoiceFinance/decision": {
+      "post": {
+        "tags": [
+          "InvoiceFinance"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvoiceApplication"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvoiceApplication"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvoiceApplication"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "InvoiceApplication": {
+        "required": [
+          "debtorId",
+          "invoiceId",
+          "supplierId"
+        ],
+        "type": "object",
+        "properties": {
+          "invoiceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "supplierId": {
+            "type": "string",
+            "nullable": true
+          },
+          "debtorId": {
+            "type": "string",
+            "nullable": true
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string",
+            "nullable": true
+          },
+          "invoiceDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "isDebtorAcknowledged": {
+            "type": "boolean"
+          },
+          "isDisputed": {
+            "type": "boolean"
+          },
+          "isDuplicate": {
+            "type": "boolean"
+          },
+          "debtorRiskGrade": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "supplierRiskGrade": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "existingDebtorExposure": {
+            "type": "number",
+            "format": "double"
+          },
+          "debtorExposureLimit": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "InvoiceFinance"
+    }
+  ]
+}
