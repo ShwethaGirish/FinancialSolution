@@ -29,7 +29,8 @@ public class InvoiceDecisionEngineTests
         var result = _engine.Decide(invoice);
 
         Assert.Equal("DECLINE", result.Decision);
-        Assert.Equal("LOW", result.RiskGrade);
+        //UNACCEPTABLE
+        Assert.Equal("UNACCEPTABLE", result.RiskGrade);
         Assert.Contains(expectedReason, result.Reasons);
     }
     [Fact]

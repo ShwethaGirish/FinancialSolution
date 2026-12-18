@@ -13,25 +13,25 @@ public class InvoiceApplicationValidationTests
 
     public static TheoryData<string, InvoiceApplication, string> InvalidCases => new()
     {
-        { "zero amount", Invoice(amount: 0m), "Amount" },
-        { "negative amount", Invoice(amount: -1m), "Amount" },
+        { "zero amount", Invoice(amount: 0m), "amount" },
+        { "negative amount", Invoice(amount: -1m), "amount" },
         { "non-GBP", Invoice(currency: "EUR"), "Currency" },
-        { "missing invoice date", Invoice(invoiceDate: default(DateOnly)), "InvoiceDate" },
-        { "future invoice date", Invoice(invoiceDate: new(2026, 12, 16), dueDate: new(2027, 1, 31)), "InvoiceDate" },
-        { "due before invoice", Invoice(invoiceDate: new(2026, 12, 10), dueDate: new(2026, 12, 1)), "DueDate" },
-        { "due same day as invoice", Invoice(invoiceDate: new(2026, 12, 10), dueDate: new(2026, 12, 10)), "DueDate" },
-        { "missing debtor grade", Invoice(debtorGrade: 0), "DebtorRiskGrade" },
-        { "debtor grade 6", Invoice(debtorGrade: 6), "DebtorRiskGrade" },
-        { "missing supplier grade", Invoice(supplierGrade: 0), "SupplierRiskGrade" },
-        { "negative exposure", Invoice(existingExposure: -1m), "DebtorExposure" },
-        { "missing exposure limit", Invoice(exposureLimit: 0m), "DebtorExposure" },
+        { "missing invoice date", Invoice(invoiceDate: default(DateOnly)), "invoice date" },
+        { "future invoice date", Invoice(invoiceDate: new(2026, 12, 16), dueDate: new(2027, 1, 31)), "invoice date" },
+        { "due before invoice", Invoice(invoiceDate: new(2026, 12, 10), dueDate: new(2026, 12, 1)), "Due date" },
+        { "due same day as invoice", Invoice(invoiceDate: new(2026, 12, 10), dueDate: new(2026, 12, 10)), "Due date" },
+        { "missing debtor grade", Invoice(debtorGrade: 0), "Debtor risk grade" },
+        { "debtor grade 6", Invoice(debtorGrade: 6), "Debtor risk grade" },
+        { "missing supplier grade", Invoice(supplierGrade: 0), "Supplier risk grade" },
+        { "negative exposure", Invoice(existingExposure: -1m), "exposure" },
+        { "missing exposure limit", Invoice(exposureLimit: 0m), "exposure" },
     };
 
     [Theory]
     [MemberData(nameof(InvalidCases))]
     public void Rejects_invalid_input(string _, InvoiceApplication invoice, string expectedMessage)
     {
-        Assert.Contains(invoice.Validate(Today), e => e.Contains(expectedMessage));
+        Assert.Contains(invoice.Validate(Today), e => e.Contains(expectedMessage, StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]

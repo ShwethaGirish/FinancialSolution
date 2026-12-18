@@ -126,7 +126,7 @@ namespace FinancialSolution.Services
             {
                 InvoiceId = invoice.InvoiceId,
                 Decision = "FINANCE",
-                RiskGrade = RiskLabelByGrade[effectiveGrade],
+                RiskGrade = riskLabel,
                 Reasons = reasons,
                 Warnings = warnings,
                 TenorDays = tenor,
